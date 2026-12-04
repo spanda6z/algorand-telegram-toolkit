@@ -13,6 +13,7 @@ const schema = z.object({
   ALGORAND_ALGOD_URL: z.string().url().optional(),
   ALGORAND_ALGOD_TOKEN: z.string().optional().default(''),
   VESTIGE_API_URL: z.string().url().default('https://vestleg.api.nodely.io'),
+  TELEGRAM_BOT_TOKEN_SCANNER: z.string().optional().default(''),
 });
 
 const parsed = schema.safeParse(process.env);

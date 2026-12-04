@@ -1,6 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import { checkFreezeAddress } from '../../src/engine/rugcheck/rules/freeze.js';
 import { checkClawbackAddress } from '../../src/engine/rugcheck/rules/clawback.js';
+import { checkManagerAddress } from '../../src/engine/rugcheck/rules/manager.js';
+import { checkReserveAddress } from '../../src/engine/rugcheck/rules/reserve.js';
 import { runRugCheck } from '../../src/engine/rugcheck/index.js';
 
 describe('rug-check freeze rule', () => {
@@ -29,9 +31,26 @@ describe('rug-check clawback rule', () => {
   });
 });
 
+describe('manager / reserve', () => {
+  it('flags active manager', () => {
+    const r = checkManagerAddress('MANAGERADDR');
+    expect(r.pass).toBe(false);
+  });
+  it('passes empty reserve', () => {
+    const r = checkReserveAddress(null);
+    expect(r.pass).toBe(true);
+  });
+});
+
 describe('runRugCheck', () => {
   it('grades clean asset as A', () => {
-    const report = runRugCheck({ assetId: 123, freeze: '', clawback: '' });
+    const report = runRugCheck({
+      assetId: 123,
+      freeze: '',
+      clawback: '',
+      manager: null,
+      reserve: null,
+    });
     expect(report.grade).toBe('A');
     expect(report.reasons).toHaveLength(0);
   });

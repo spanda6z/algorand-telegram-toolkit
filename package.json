@@ -1,12 +1,13 @@
 {
   "name": "algorand-telegram-toolkit",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "scripts": {
     "build": "tsc",
     "dev": "tsx watch src/workers/ingestion.ts",
     "worker:ingestion": "tsx src/workers/ingestion.ts",
+    "bot:scanner": "tsx src/products/scanner/bot.ts",
     "db:migrate": "tsx src/db/migrate.ts",
     "health": "tsx src/lib/health.ts",
     "test": "vitest run",
@@ -17,6 +18,7 @@
     "algosdk": "^3.0.0",
     "bullmq": "^5.25.0",
     "dotenv": "^16.4.5",
+    "grammy": "^1.30.0",
     "ioredis": "^5.4.1",
     "pg": "^8.13.0",
     "pino": "^9.4.0",

@@ -1,9 +1,16 @@
 import type { Grade, RugCheckReport, RuleResult } from './types.js';
 import { checkFreezeAddress } from './rules/freeze.js';
 import { checkClawbackAddress } from './rules/clawback.js';
+import { checkManagerAddress } from './rules/manager.js';
+import { checkReserveAddress } from './rules/reserve.js';
 
 export * from './types.js';
-export { checkFreezeAddress, checkClawbackAddress };
+export {
+  checkFreezeAddress,
+  checkClawbackAddress,
+  checkManagerAddress,
+  checkReserveAddress,
+};
 
 function gradeFromScore(score: number): Grade {
   if (score >= 90) return 'A';
@@ -14,17 +21,22 @@ function gradeFromScore(score: number): Grade {
 }
 
 /**
- * Phase 1 stub: only freeze + clawback rules are live.
- * Full suite (holders, liquidity, LP ownership, creator history, copycat) lands later.
+ * Phase 2: freeze, clawback, manager, reserve.
+ * Holders / liquidity / LP / creator history / copycat come in later phases.
  */
 export function runRugCheck(params: {
   assetId: number;
   freeze?: string | null;
   clawback?: string | null;
+  manager?: string | null;
+  reserve?: string | null;
+  creator?: string | null;
 }): RugCheckReport {
   const results: RuleResult[] = [
     checkFreezeAddress(params.freeze),
     checkClawbackAddress(params.clawback),
+    checkManagerAddress(params.manager),
+    checkReserveAddress(params.reserve),
   ];
 
   const totalWeight = results.reduce((s, r) => s + r.weight, 0);
